@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto max-w-xl p-8">
+        <div class="bg-white p-8 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-blue-600 mb-6">Report Lost or Found Item</h2>
+            <% if (error) { %>
+                <div class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm"><%= error %></div>
+            <% } %>
+            <form action="/items/report" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Report Type</label>
+                    <select name="report_type" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="lost">Lost Item</option>
+                        <option value="found">Found Item</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Item Title</label>
+                    <input type="text" name="title" required placeholder="e.g., Black Leather Wallet" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Category</label>
+                    <input type="text" name="category" required placeholder="e.g., Electronics, Accessories, ID Card" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Location Lost/Found</label>
+                    <input type="text" name="location" required placeholder="e.g., Central Library 2nd Floor" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Event Date</label>
+                    <input type="date" name="event_date" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Public Description (Visible to everyone)</label>
+                    <textarea name="public_description" rows="3" required placeholder="General description without sensitive private details..." class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Private Detail (SECRET - Strictly Admin/Verifier only)</label>
+                    <textarea name="private_detail" rows="3" required placeholder="e.g., Contains student ID 22-48992-3, 500 Taka note, and specific sticker..." class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Upload Photo (Optional)</label>
+                    <input type="file" name="image" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-blue-600 text-white font-bold py-2 rounded-lg hover:bg-blue-700 transition">Submit Report</button>
+                    <a href="/items" class="px-4 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg text-center hover:bg-gray-300">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

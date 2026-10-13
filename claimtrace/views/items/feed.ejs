@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center px-8">
+        <a href="/" class="text-xl font-bold">ClaimTrace</a>
+        <div class="space-x-4">
+            <a href="/items" class="hover:underline">Browse Items</a>
+            <% if (user) { %>
+                <a href="/items/report" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">Report Item</a>
+                <a href="/auth/logout" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600">Logout</a>
+            <% } else { %>
+                <a href="/auth/login" class="bg-white text-blue-600 px-3 py-1 rounded font-semibold">Login</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-8">
+        <h1 class="text-3xl font-bold mb-6">Lost & Found Public Feed</h1>
+
+        <!-- Search & Filter Form -->
+        <form action="/items" method="GET" class="bg-white p-4 rounded-xl shadow-md mb-8 flex flex-wrap gap-4 items-center">
+            <input type="text" name="search" placeholder="Search title, location..." value="<%= query.search || '' %>" class="px-3 py-2 border rounded-lg flex-1">
+            <select name="report_type" class="px-3 py-2 border rounded-lg">
+                <option value="">All Types</option>
+                <option value="lost" <%= query.report_type === 'lost' ? 'selected' : '' %>>Lost</option>
+                <option value="found" <%= query.report_type === 'found' ? 'selected' : '' %>>Found</option>
+            </select>
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700">Filter</button>
+        </form>
+
+        <!-- Items Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <% if (items.length === 0) { %>
+                <p class="text-gray-600 col-span-3 text-center py-8">No items found matching your criteria.</p>
+            <% } else { %>
+                <% items.forEach(item => { %>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <% if (item.image_path) { %>
+                                <img src="<%= item.image_path %>" alt="Item Image" class="w-full h-48 object-cover">
+                            <% } else { %>
+                                <div class="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-400">No Image Available</div>
+                            <% } %>
+                            <div class="p-5">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs uppercase font-bold px-2 py-1 rounded <%= item.report_type === 'lost' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' %>"><%= item.report_type %></span>
+                                    <span class="text-sm text-gray-500"><%= item.category %></span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2"><%= item.title %></h3>
+                                <p class="text-gray-600 text-sm mb-4"><%= item.public_description %></p>
+                                <p class="text-xs text-gray-500"><strong>Location:</strong> <%= item.location %></p>
+                                <p class="text-xs text-gray-500"><strong>Date:</strong> <%= new Date(item.event_date).toLocaleDateString() %></p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0">
+                            <span class="inline-block w-full text-center bg-gray-100 text-gray-700 py-2 rounded-lg font-semibold text-sm">Status: <%= item.status %></span>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
