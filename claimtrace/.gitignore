@@ -1,0 +1,13 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Uploaded files / user assets
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Operating system files
+.DS_Store
+Thumbs.db
