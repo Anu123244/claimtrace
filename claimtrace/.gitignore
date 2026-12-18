@@ -1,12 +1,18 @@
-# Node modules
+# Dependencies
 node_modules/
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
-# Uploaded files / user assets
+# User-uploaded images
 public/uploads/*
 !public/uploads/.gitkeep
+
+# Log files
+*.log
+npm-debug.log*
 
 # Operating system files
 .DS_Store

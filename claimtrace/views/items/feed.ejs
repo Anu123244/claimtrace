@@ -1,69 +1,1640 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #102b4e;
+            --green-dark: #0a1d35;
+            --green-light: #e8f1f8;
+            --teal: #0da6a0;
+            --gold: #e8b65a;
+            --text: #243247;
+            --muted: #687583;
+            --background: #f4f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1180px, 90%);
+            margin: auto;
+        }
+
+        /* BRAND HEADER */
+
+        .brand-header {
+            background: var(--green);
+            color: white;
+        }
+
+        .brand-inner {
+            min-height: 94px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 13px;
+            color: white;
+        }
+
+        .brand-symbol {
+            width: 57px;
+            height: 57px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .brand-name span {
+            color: #5de0d2;
+        }
+
+        .brand-subtitle {
+            margin-top: 6px;
+            font-size: 10px;
+            letter-spacing: 2.1px;
+            text-transform: uppercase;
+            color: #d5e9f5;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            background: #fff;
+            border-bottom: 1px solid #e8edf3;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #48566a;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-user {
+            color: #66758a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--green);
+            color: white;
+            padding: 11px 23px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .nav-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+        }
+
+        .notification-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #e8f1f8;
+            color: var(--green);
+            transition: .2s;
+        }
+
+        .notification-link:hover {
+            background: #d5e7f3;
+            color: var(--teal);
+        }
+
+        /* HERO IMAGE */
+
+        .hero {
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+
+            background-color: #102b4e;
+            background-image:
+                linear-gradient(
+                    rgba(5, 23, 44, 0.58),
+                    rgba(5, 23, 44, 0.68)
+                ),
+                url('/images/campus-hero.jpg');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 55px 15px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: clamp(55px, 9vw, 112px);
+            font-weight: 800;
+            letter-spacing: -4px;
+            line-height: 1.08;
+            text-shadow: 0 3px 20px rgba(0,0,0,.2);
+        }
+
+        .hero-subtitle {
+            color: #e0eaf3;
+            font-size: 17px;
+            margin-top: 17px;
+            line-height: 1.7;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 28px;
+            padding: 15px 40px;
+            border: 2px solid white;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            transition: .25s;
+        }
+
+        .hero-button:hover {
+            color: var(--green);
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* HOW TO USE */
+
+        .how-section {
+            background: white;
+            padding: 95px 0;
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 75px;
+            align-items: center;
+        }
+
+        .how-visual {
+            min-height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .how-icon-card {
+            width: 240px;
+            height: 185px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #edf3f9, #dce9f4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .how-icon-card svg {
+            width: 90px;
+            height: 90px;
+        }
+
+        .how-icon-card::before {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: rgba(13,166,160,.13);
+            top: -24px;
+            right: -25px;
+        }
+
+        .how-icon-card::after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(232,182,90,.35);
+            bottom: -12px;
+            left: -20px;
+        }
+
+        .how-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            padding: 16px 38px;
+            border-radius: 40px;
+            background: white;
+            color: #151c18;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 8px 22px rgba(16,43,78,.14);
+            transition: .25s;
+        }
+
+        .how-button:hover {
+            color: white;
+            background: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .how-copy h2 {
+            color: var(--green);
+            font-size: 37px;
+            font-weight: 700;
+            letter-spacing: -.8px;
+            margin-bottom: 15px;
+        }
+
+        .how-copy p {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .how-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 23px;
+        }
+
+        .how-points span {
+            background: #e8f1f8;
+            color: var(--green);
+            padding: 9px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* COMMON SECTION STYLES */
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .eyebrow {
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 12px auto 0;
+        }
+
+        /* SEARCH AND FILTERS */
+
+        .filter-box {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e3eaf1;
+            border-radius: 15px;
+            box-shadow: 0 7px 22px rgba(16,43,78,.045);
+            margin-bottom: 40px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 17px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            color: #45566c;
+            font-weight: 800;
+            letter-spacing: .7px;
+            margin-bottom: 9px;
+        }
+
+        .field {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 13px;
+            border: 1px solid #dce5ee;
+            background: #fcfdff;
+            border-radius: 8px;
+            outline: none;
+            color: #35465a;
+            font-size: 13px;
+        }
+
+        .field:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(13,166,160,.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .search-button {
+            border: 0;
+            cursor: pointer;
+            background: var(--green);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .search-button:hover {
+            background: var(--teal);
+        }
+
+        .clear-button {
+            background: #edf2f7;
+            color: #48566a;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .clear-button:hover {
+            background: #e0e9f1;
+        }
+
+        /* ITEM CARDS */
+
+        .items-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .items-topline h3 {
+            font-size: 19px;
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .items-topline p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .community-label {
+            background: #e8f1f8;
+            color: var(--green);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .8px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .item-card {
+            background: white;
+            border: 1px solid #e3eaf1;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(16,43,78,.045);
+            transition: .25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(16,43,78,.09);
+        }
+
+        .item-image, .no-image {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: #edf3f9;
+            color: #8495a9;
+            gap: 8px;
+        }
+
+        .no-image span:first-child {
+            font-size: 40px;
+        }
+
+        .item-body {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .item-badges {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .category-badge, .status-badge {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .category-badge {
+            color: #087c79;
+            background: #e5f5f3;
+        }
+
+        /* Status colors */
+
+        .available {
+            background: #e4f4e8;
+            color: #237643;
+        }
+
+        .claimed {
+            background: #fff1d5;
+            color: #916300;
+        }
+
+        .returned {
+            background: #edf0f1;
+            color: #64717a;
+        }
+
+        .item-title {
+            color: var(--green);
+            font-size: 18px;
+            font-weight: 800;
+            margin: 16px 0 9px;
+        }
+
+        .item-description {
+            color: #68778b;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .item-meta {
+            color: #6b7a8d;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .item-meta strong {
+            color: #3d5067;
+        }
+
+        .item-footer {
+            padding: 0 20px 20px;
+        }
+
+        .status-footer {
+            text-align: center;
+            border-radius: 8px;
+            padding: 11px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px solid #e3eaf1;
+            border-radius: 15px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-state h3 {
+            color: var(--green);
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* LOST AND FOUND REPORT SECTION */
+
+        .report-section {
+            background: white;
+            border-top: 1px solid #e3eaf1;
+            padding: 80px 0;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .report-card {
+            padding: 32px;
+            border: 1px solid #e3eaf1;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 7px 22px rgba(16,43,78,.045);
+            transition: .25s;
+        }
+
+        .report-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(16,43,78,.08);
+        }
+
+        .report-card.lost {
+            border-top: 4px solid var(--gold);
+        }
+
+        .report-card.found {
+            border-top: 4px solid var(--teal);
+        }
+
+        .report-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .lost .report-icon {
+            background: #fff3dc;
+        }
+
+        .found .report-icon {
+            background: #e3f5f3;
+        }
+
+        .report-card h3 {
+            font-size: 21px;
+            color: var(--green);
+            margin: 9px 0;
+        }
+
+        .report-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .report-link {
+            display: inline-block;
+            margin-top: 21px;
+            padding: 12px 19px;
+            color: white;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .lost .report-link {
+            background: #b88936;
+        }
+
+        .lost .report-link:hover {
+            background: #98702c;
+        }
+
+        .found .report-link {
+            background: var(--teal);
+        }
+
+        .found .report-link:hover {
+            background: #07827e;
+        }
+
+        .login-prompt {
+            max-width: 650px;
+            margin: auto;
+            padding: 38px;
+            text-align: center;
+            background: #f4f7fb;
+            border: 1px solid #e3eaf1;
+            border-radius: 15px;
+        }
+
+        .login-prompt h3 {
+            font-size: 22px;
+            color: var(--green);
+        }
+
+        .login-prompt p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: var(--green-dark);
+            color: white;
+            padding: 45px 0 22px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 35px;
+        }
+
+        .footer h4 {
+            font-size: 15px;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .footer p, .footer a {
+            color: #c2d0df;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .footer a:hover {
+            color: #5de0d2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding-top: 20px;
+            color: #b7c7d8;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 850px) {
+            .how-grid {
+                gap: 30px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filter-grid > div:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .brand-inner {
+                min-height: 78px;
+            }
+
+            .brand-symbol {
+                width: 45px;
+                height: 45px;
+            }
+
+            .brand-name {
+                font-size: 23px;
+            }
+
+            .nav-inner {
+                min-height: 60px;
+                flex-wrap: wrap;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-actions {
+                gap: 9px;
+            }
+
+            .nav-user {
+                display: none;
+            }
+
+            .hero {
+                min-height: 330px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+            }
+
+            .how-section {
+                padding: 60px 0;
+            }
+
+            .how-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .how-visual {
+                min-height: 210px;
+            }
+
+            .how-copy h2 {
+                font-size: 30px;
+            }
+
+            .how-copy p {
+                font-size: 14px;
+            }
+
+            .how-points {
+                justify-content: center;
+            }
+
+            .section {
+                padding: 55px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-grid > div:first-child {
+                grid-column: auto;
+            }
+
+            .items-grid, .report-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .items-topline {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
 </head>
-<body class="bg-gray-100 min-h-screen">
-    <nav class="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center px-8">
-        <a href="/" class="text-xl font-bold">ClaimTrace</a>
-        <div class="space-x-4">
-            <a href="/items" class="hover:underline">Browse Items</a>
-            <% if (user) { %>
-                <a href="/items/report" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">Report Item</a>
-                <a href="/auth/logout" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600">Logout</a>
-            <% } else { %>
-                <a href="/auth/login" class="bg-white text-blue-600 px-3 py-1 rounded font-semibold">Login</a>
-            <% } %>
+
+<body>
+
+    <!-- TOP BRAND HEADER -->
+
+    <header class="brand-header">
+        <div class="container brand-inner">
+
+            <a href="/items" class="brand">
+
+                <svg class="brand-symbol"
+                     viewBox="0 0 60 60"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-label="ClaimTrace logo">
+
+                    <circle cx="30" cy="30" r="27"
+                            stroke="white" stroke-width="2"/>
+
+                    <circle cx="30" cy="30" r="21"
+                            stroke="#5DE0D2" stroke-width="1"/>
+
+                    <path d="M30 11C21 11 14 18 14 27C14 39 30 50 30 50C30 50 46 39 46 27C46 18 39 11 30 11Z"
+                          fill="#5DE0D2"/>
+
+                    <circle cx="30" cy="27" r="9"
+                            fill="#102B4E"/>
+
+                    <path d="M25 27L29 31L36 23"
+                          stroke="white"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+                <div>
+                    <div class="brand-name">
+                        Claim<span>Trace</span>
+                    </div>
+                    <div class="brand-subtitle">
+                        University Lost & Found
+                    </div>
+                </div>
+
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navigation">
+        <div class="container nav-inner">
+
+            <div class="nav-links">
+                <a href="/items">HOME</a>
+                <a href="#browse-items">LOST ITEMS</a>
+                <a href="#report-section">REPORT AN ITEM</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <% if (user) { %>
+
+                    <span class="nav-user">
+                        Hello, <%= user.name %>
+                    </span>
+
+                    <a href="/notifications"
+                       class="notification-link"
+                       title="Notifications"
+                       aria-label="Notifications">
+
+                        <svg width="19" height="19"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+
+                        </svg>
+
+                    </a>
+
+                    <a href="/auth/logout" class="nav-button">
+                        LOG OUT
+                    </a>
+
+                <% } else { %>
+
+                    <a href="/auth/login" class="nav-button">
+                        SIGN IN
+                    </a>
+
+                <% } %>
+
+            </div>
+
         </div>
     </nav>
 
-    <div class="container mx-auto p-8">
-        <h1 class="text-3xl font-bold mb-6">Lost & Found Public Feed</h1>
 
-        <!-- Search & Filter Form -->
-        <form action="/items" method="GET" class="bg-white p-4 rounded-xl shadow-md mb-8 flex flex-wrap gap-4 items-center">
-            <input type="text" name="search" placeholder="Search title, location..." value="<%= query.search || '' %>" class="px-3 py-2 border rounded-lg flex-1">
-            <select name="report_type" class="px-3 py-2 border rounded-lg">
-                <option value="">All Types</option>
-                <option value="lost" <%= query.report_type === 'lost' ? 'selected' : '' %>>Lost</option>
-                <option value="found" <%= query.report_type === 'found' ? 'selected' : '' %>>Found</option>
-            </select>
-            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700">Filter</button>
-        </form>
+    <!-- HERO SECTION -->
 
-        <!-- Items Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <% if (items.length === 0) { %>
-                <p class="text-gray-600 col-span-3 text-center py-8">No items found matching your criteria.</p>
-            <% } else { %>
-                <% items.forEach(item => { %>
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col justify-between">
-                        <div>
-                            <% if (item.image_path) { %>
-                                <img src="<%= item.image_path %>" alt="Item Image" class="w-full h-48 object-cover">
-                            <% } else { %>
-                                <div class="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-400">No Image Available</div>
-                            <% } %>
-                            <div class="p-5">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="text-xs uppercase font-bold px-2 py-1 rounded <%= item.report_type === 'lost' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' %>"><%= item.report_type %></span>
-                                    <span class="text-sm text-gray-500"><%= item.category %></span>
-                                </div>
-                                <h3 class="text-xl font-bold mb-2"><%= item.title %></h3>
-                                <p class="text-gray-600 text-sm mb-4"><%= item.public_description %></p>
-                                <p class="text-xs text-gray-500"><strong>Location:</strong> <%= item.location %></p>
-                                <p class="text-xs text-gray-500"><strong>Date:</strong> <%= new Date(item.event_date).toLocaleDateString() %></p>
-                            </div>
-                        </div>
-                        <div class="p-5 pt-0">
-                            <span class="inline-block w-full text-center bg-gray-100 text-gray-700 py-2 rounded-lg font-semibold text-sm">Status: <%= item.status %></span>
-                        </div>
-                    </div>
-                <% }) %>
-            <% } %>
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Lost & Found</h1>
+
+            <p class="hero-subtitle">
+                Helping our campus community reconnect with what matters.
+            </p>
+
+            <a href="#browse-items" class="hero-button">
+                Locate Lost Items
+            </a>
+
         </div>
-    </div>
+
+    </section>
+
+
+    <!-- HOW TO USE SECTION -->
+
+    <section class="how-section">
+
+        <div class="container how-grid">
+
+            <div class="how-visual">
+
+                <div style="text-align:center;">
+
+                    <div class="how-icon-card">
+
+                        <svg viewBox="0 0 100 100"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <path d="M50 9C33 9 20 22 20 39C20 61 50 88 50 88C50 88 80 61 80 39C80 22 67 9 50 9Z"
+                                  fill="#102B4E"/>
+
+                            <circle cx="50" cy="39" r="17"
+                                    fill="#5DE0D2"/>
+
+                            <path d="M41 39L47 45L60 32"
+                                  stroke="#102B4E"
+                                  stroke-width="5"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <a href="#browse-items" class="how-button">
+                        Locate Lost Items
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="how-copy">
+
+                <h2>How to Use</h2>
+
+                <p>
+                    Welcome to ClaimTrace, your university Lost and Found
+                    service. Use the "Locate Lost Items" button to explore
+                    reported belongings. If you have lost something,
+                    submit a lost-item report. If you have found an item,
+                    report it to help its rightful owner.
+                </p>
+
+                <div class="how-points">
+                    <span>✓ Browse Items</span>
+                    <span>✓ Report Lost Items</span>
+                    <span>✓ Report Found Items</span>
+                    <span>✓ Receive Notifications</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BROWSE ITEMS -->
+
+    <main id="browse-items">
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">Explore the community</div>
+
+                    <h2>Recently Found Items</h2>
+
+                    <p>
+                        Browse reported belongings and see whether
+                        something you have lost has been found on campus.
+                    </p>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+
+                <form action="/items" method="GET" class="filter-box">
+
+                    <div class="filter-grid">
+
+                        <div>
+                            <label class="field-label" for="search">
+                                SEARCH ITEMS
+                            </label>
+
+                            <input
+                                type="text"
+                                id="search"
+                                name="search"
+                                value="<%= query.search || '' %>"
+                                placeholder="Search title or location..."
+                                class="field"
+                            >
+                        </div>
+
+
+                        <div>
+                            <label class="field-label" for="category">
+                                CATEGORY
+                            </label>
+
+                            <select name="category" id="category" class="field">
+
+                                <option value="">All Categories</option>
+
+                                <option value="Electronics" <%= query.category === 'Electronics' ? 'selected' : '' %>>Electronics</option>
+
+                                <option value="Accessories" <%= query.category === 'Accessories' ? 'selected' : '' %>>Accessories</option>
+
+                                <option value="ID Card" <%= query.category === 'ID Card' ? 'selected' : '' %>>ID Card</option>
+
+                                <option value="Documents" <%= query.category === 'Documents' ? 'selected' : '' %>>Documents</option>
+
+                                <option value="Books" <%= query.category === 'Books' ? 'selected' : '' %>>Books</option>
+
+                                <option value="Bags" <%= query.category === 'Bags' ? 'selected' : '' %>>Bags</option>
+
+                                <option value="Clothing" <%= query.category === 'Clothing' ? 'selected' : '' %>>Clothing</option>
+
+                                <option value="Other" <%= query.category === 'Other' ? 'selected' : '' %>>Other</option>
+
+                            </select>
+                        </div>
+
+
+                        <div>
+                            <label class="field-label" for="status">
+                                ITEM STATUS
+                            </label>
+
+                            <select name="status" id="status" class="field">
+
+                                <option value="">All Statuses</option>
+
+                                <option value="Approved" <%= query.status === 'Approved' ? 'selected' : '' %>>Available</option>
+
+                                <option value="Claimed" <%= query.status === 'Claimed' ? 'selected' : '' %>>Claimed</option>
+
+                                <option value="Returned" <%= query.status === 'Returned' ? 'selected' : '' %>>Returned</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="filter-actions">
+
+                        <button type="submit" class="search-button">
+                            Search Items
+                        </button>
+
+                        <a href="/items" class="clear-button">
+                            Clear Filters
+                        </a>
+
+                    </div>
+
+                </form>
+
+
+                <!-- ITEM COUNT -->
+
+                <div class="items-topline">
+
+                    <div>
+                        <h3>Found Item Listings</h3>
+
+                        <p>
+                            <%= items.length %> item(s) displayed
+                        </p>
+                    </div>
+
+                    <span class="community-label">
+                        CAMPUS COMMUNITY
+                    </span>
+
+                </div>
+
+
+                <!-- ITEM CARDS -->
+
+                <% if (items.length === 0) { %>
+
+                    <div class="empty-state">
+
+                        <div style="font-size:42px;">🔎</div>
+
+                        <h3>No Items Found</h3>
+
+                        <p>
+                            We couldn't find any items matching your search.
+                            Try changing your filters.
+                        </p>
+
+                    </div>
+
+                <% } else { %>
+
+                    <div class="items-grid">
+
+                        <% items.forEach(item => { %>
+
+                            <article class="item-card">
+
+                                <% if (item.item_image) { %>
+
+                                    <img
+                                        src="<%= item.item_image %>"
+                                        alt="<%= item.title %>"
+                                        class="item-image"
+                                        loading="lazy"
+                                    >
+
+                                <% } else { %>
+
+                                    <div class="no-image">
+                                        <span>📦</span>
+                                        <span style="font-size:12px;">No Image Available</span>
+                                    </div>
+
+                                <% } %>
+
+
+                                <div class="item-body">
+
+                                    <div class="item-badges">
+
+                                        <span class="category-badge">
+                                            <%= item.category %>
+                                        </span>
+
+                                        <% if (item.status === 'Approved') { %>
+
+                                            <span class="status-badge available">
+                                                Available
+                                            </span>
+
+                                        <% } else if (item.status === 'Claimed') { %>
+
+                                            <span class="status-badge claimed">
+                                                Claimed
+                                            </span>
+
+                                        <% } else if (item.status === 'Returned') { %>
+
+                                            <span class="status-badge returned">
+                                                Returned
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="status-badge returned">
+                                                <%= item.status %>
+                                            </span>
+
+                                        <% } %>
+
+                                    </div>
+
+
+                                    <h3 class="item-title">
+                                        <%= item.title %>
+                                    </h3>
+
+
+                                    <p class="item-description">
+                                        <%= item.public_description %>
+                                    </p>
+
+
+                                    <div class="item-meta">
+                                        <strong>📍 Location:</strong>
+                                        <%= item.location_found %>
+                                    </div>
+
+
+                                    <div class="item-meta">
+                                        <strong>📅 Date Found:</strong>
+
+                                        <%= item.date_found
+                                            ? new Date(item.date_found).toLocaleDateString()
+                                            : 'Not specified'
+                                        %>
+                                    </div>
+
+
+                                    <p style="font-size:11px;color:#9aa7b5;margin-top:14px;">
+                                        Reported:
+
+                                        <%= item.created_at
+                                            ? new Date(item.created_at).toLocaleDateString()
+                                            : 'Not specified'
+                                        %>
+                                    </p>
+
+                                </div>
+
+
+                                <div class="item-footer">
+
+                                    <% if (item.status === 'Approved') { %>
+
+                                        <div class="status-footer" style="background:#e8f5e9;color:#247442;">
+                                            ✓ Available for Claim
+                                        </div>
+
+                                    <% } else if (item.status === 'Claimed') { %>
+
+                                        <div class="status-footer" style="background:#fff4df;color:#956800;">
+                                            Claim Under Processing
+                                        </div>
+
+                                    <% } else if (item.status === 'Returned') { %>
+
+                                        <div class="status-footer" style="background:#edf0f1;color:#65716a;">
+                                            ✓ Item Returned
+                                        </div>
+
+                                    <% } else { %>
+
+                                        <div class="status-footer" style="background:#edf0f1;color:#65716a;">
+                                            <%= item.status %>
+                                        </div>
+
+                                    <% } %>
+
+                                </div>
+
+                            </article>
+
+                        <% }); %>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORT LOST / FOUND -->
+
+        <section class="report-section" id="report-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">Be a part of the solution</div>
+
+                    <h2>How Can We Help You?</h2>
+
+                    <p>
+                        Whether you have lost something or found an item,
+                        ClaimTrace makes it easier to take the next step.
+                    </p>
+
+                </div>
+
+
+                <% if (user) { %>
+
+                    <div class="report-grid">
+
+                        <!-- LOST REPORT -->
+
+                        <div class="report-card lost">
+
+                            <div class="report-icon">🔍</div>
+
+                            <div class="eyebrow" style="color:#b88936;">
+                                Looking for something?
+                            </div>
+
+                            <h3>Report a Lost Item</h3>
+
+                            <p>
+                                Lost your belongings on campus?
+                                Submit a report with the item's details
+                                to help the administration identify a
+                                possible match.
+                            </p>
+
+                            <a href="/items/report-lost" class="report-link">
+                                Report Lost Item →
+                            </a>
+
+                        </div>
+
+
+                        <!-- FOUND REPORT -->
+
+                        <div class="report-card found">
+
+                            <div class="report-icon">📦</div>
+
+                            <div class="eyebrow">
+                                Found something?
+                            </div>
+
+                            <h3>Report a Found Item</h3>
+
+                            <p>
+                                Found an item that may belong to someone
+                                else? Report it and help its rightful owner
+                                recover their belongings.
+                            </p>
+
+                            <a href="/items/report" class="report-link">
+                                Report Found Item →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <% } else { %>
+
+                    <div class="login-prompt">
+
+                        <div style="font-size:38px;margin-bottom:12px;">
+                            🔐
+                        </div>
+
+                        <h3>Join the ClaimTrace Community</h3>
+
+                        <p>
+                            Please sign in or create an account to submit
+                            a lost-item or found-item report.
+                        </p>
+
+                        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px;">
+
+                            <a href="/auth/login" class="nav-button">
+                                Sign In
+                            </a>
+
+                            <a href="/auth/register"
+                               class="nav-button"
+                               style="background:#0da6a0;">
+                                Register
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <a href="/items" class="brand">
+
+                        <svg width="45" height="45"
+                             viewBox="0 0 60 60"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <circle cx="30" cy="30" r="27"
+                                    stroke="white" stroke-width="2"/>
+
+                            <path d="M30 11C21 11 14 18 14 27C14 39 30 50 30 50C30 50 46 39 46 27C46 18 39 11 30 11Z"
+                                  fill="#5DE0D2"/>
+
+                            <circle cx="30" cy="27" r="9"
+                                    fill="#102B4E"/>
+
+                            <path d="M25 27L29 31L36 23"
+                                  stroke="white"
+                                  stroke-width="3"
+                                  stroke-linecap="round"/>
+
+                        </svg>
+
+                        <div class="brand-name" style="font-size:23px;">
+                            Claim<span>Trace</span>
+                        </div>
+
+                    </a>
+
+                    <p style="margin-top:15px;max-width:330px;">
+                        Connecting our university community through a
+                        simple and responsible lost and found service.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <h4>Quick Links</h4>
+
+                    <div class="footer-links">
+
+                        <a href="/items">Home</a>
+                        <a href="#browse-items">Browse Found Items</a>
+
+                        <% if (user) { %>
+
+                            <a href="/items/report-lost">Report Lost Item</a>
+                            <a href="/items/report">Report Found Item</a>
+                            <a href="/notifications">Notifications</a>
+
+                        <% } else { %>
+
+                            <a href="/auth/login">Sign In</a>
+                            <a href="/auth/register">Register</a>
+
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <h4>Our Mission</h4>
+
+                    <p>
+                        Every lost item has an owner.
+                        Every helpful action brings us one step closer
+                        to returning it.
+                    </p>
+
+                    <p style="color:#5de0d2;font-weight:700;margin-top:12px;">
+                        Find it. Trace it. Return it.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                © <%= new Date().getFullYear() %> ClaimTrace.
+                University Lost & Found Portal.
+                All rights reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
 </body>
 </html>

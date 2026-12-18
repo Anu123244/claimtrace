@@ -1,0 +1,1024 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-slate-900 text-white px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">ClaimTrace Admin</h1>
+
+            <div class="flex gap-4 items-center">
+                <a href="/items" class="hover:underline">Public Feed</a>
+                <a href="/auth/logout" class="hover:underline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- HEADING -->
+        <h2 class="text-3xl font-bold text-slate-800">
+            Admin Dashboard
+        </h2>
+
+        <p class="text-gray-600 mt-2 mb-8">
+            Review and approve reports, identify possible matches, and coordinate item returns.
+        </p>
+
+        <!-- MATCH SUCCESS -->
+        <% if (matchSuccess) { %>
+            <div class="bg-green-100 border border-green-300 text-green-800 rounded-lg p-4 mb-6">
+                <strong>Match created successfully!</strong>
+                Both users have received their customized notifications.
+            </div>
+        <% } %>
+
+        <!-- MATCH ERRORS -->
+        <% if (matchError) { %>
+            <div class="bg-red-100 border border-red-300 text-red-800 rounded-lg p-4 mb-6">
+                <% if (matchError === 'invalid') { %>
+                    Invalid report selection. Please try again.
+                <% } else if (matchError === 'lost') { %>
+                    The selected lost report is no longer available.
+                <% } else if (matchError === 'found') { %>
+                    The selected found report is no longer available.
+                <% } else if (matchError === 'already') { %>
+                    One of these reports has already been matched.
+                <% } else if (matchError === 'message') { %>
+                    Both notification messages are required and must be no longer than 2,000 characters.
+                <% } else { %>
+                    Something went wrong. Please try again.
+                <% } %>
+            </div>
+        <% } %>
+
+        <!-- STATUS SUCCESS -->
+        <% if (statusSuccess) { %>
+            <div class="bg-green-100 border border-green-300 text-green-800 rounded-lg p-4 mb-6">
+                Item status updated successfully!
+            </div>
+        <% } %>
+
+        <!-- STATUS ERRORS -->
+        <% if (statusError) { %>
+            <div class="bg-red-100 border border-red-300 text-red-800 rounded-lg p-4 mb-6">
+                <% if (statusError === 'invalid') { %>
+                    Invalid item or status selection.
+                <% } else if (statusError === 'notfound') { %>
+                    Item not found.
+                <% } else { %>
+                    Unable to update item status. Please try again.
+                <% } %>
+            </div>
+        <% } %>
+
+        <!-- APPROVAL SUCCESS -->
+        <% if (approvalSuccess) { %>
+            <div class="bg-green-100 border border-green-300 text-green-800 rounded-lg p-4 mb-6">
+                Report status updated successfully.
+            </div>
+        <% } %>
+
+        <!-- APPROVAL ERRORS -->
+        <% if (approvalError) { %>
+            <div class="bg-red-100 border border-red-300 text-red-800 rounded-lg p-4 mb-6">
+                <% if (approvalError === 'invalid') { %>
+                    Invalid report or status selection.
+                <% } else if (approvalError === 'notfound') { %>
+                    This report is no longer pending or could not be found.
+                <% } else { %>
+                    Unable to update report status. Please try again.
+                <% } %>
+            </div>
+        <% } %>
+
+        <!-- COMPLETION SUCCESS -->
+        <% if (completionSuccess) { %>
+            <div class="bg-green-100 border border-green-300 text-green-800 rounded-lg p-4 mb-6">
+                <strong>Item return completed successfully!</strong>
+                The permanent return record has been saved, and both reports have been updated.
+            </div>
+        <% } %>
+
+        <!-- COMPLETION ERRORS -->
+        <% if (completionError) { %>
+            <div class="bg-red-100 border border-red-300 text-red-800 rounded-lg p-4 mb-6">
+                <% if (completionError === 'invalid') { %>
+                    Please provide a valid match ID and verification notes.
+                <% } else if (completionError === 'notfound') { %>
+                    The selected match could not be found.
+                <% } else if (completionError === 'invalidstatus') { %>
+                    This match is no longer active and cannot be completed.
+                <% } else if (completionError === 'already') { %>
+                    A permanent return record already exists for this match.
+                <% } else { %>
+                    Unable to complete the return. Please try again.
+                <% } %>
+            </div>
+        <% } %>
+
+        <!-- STATISTICS -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <p class="text-sm text-gray-500">Total Items</p>
+                <p class="text-2xl font-bold"><%= counts.totalItems || 0 %></p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <p class="text-sm text-gray-500">Pending Items</p>
+                <p class="text-2xl font-bold text-amber-600"><%= counts.pendingItems || 0 %></p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <p class="text-sm text-gray-500">Approved Reports</p>
+                <p class="text-2xl font-bold text-green-600"><%= counts.approvedReports || 0 %></p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <p class="text-sm text-gray-500">Declined Reports</p>
+                <p class="text-2xl font-bold text-red-600"><%= counts.declinedReports || 0 %></p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <p class="text-sm text-gray-500">Matched Items</p>
+                <p class="text-2xl font-bold text-blue-600"><%= counts.matchedItems || 0 %></p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <p class="text-sm text-gray-500">Returned Items</p>
+                <p class="text-2xl font-bold text-purple-600"><%= counts.returnedItems || 0 %></p>
+            </div>
+
+        </div>
+
+        <!-- REPORT APPROVAL QUEUE -->
+        <section class="bg-white rounded-xl shadow p-6 mb-10">
+
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-slate-800">Report Approval Queue</h3>
+                <p class="text-sm text-gray-500 mt-1">
+                    Review every lost and found report. Approve valid reports or decline invalid submissions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- PENDING LOST REPORT APPROVALS -->
+                <div>
+
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-bold text-slate-800">Pending Lost Reports</h4>
+                        <span class="bg-amber-100 text-amber-700 text-sm font-semibold px-3 py-1 rounded-full">
+                            <%= pendingApprovalLostReports.length %> Pending
+                        </span>
+                    </div>
+
+                    <% if (pendingApprovalLostReports.length === 0) { %>
+                        <p class="text-sm text-gray-500 bg-gray-50 rounded-lg p-4">
+                            No lost reports are waiting for approval.
+                        </p>
+                    <% } else { %>
+
+                        <div class="space-y-4">
+
+                            <% pendingApprovalLostReports.forEach(report => { %>
+
+                                <article class="border border-amber-200 rounded-lg p-4">
+
+                                    <div class="flex justify-between items-start gap-2">
+                                        <h5 class="font-bold text-slate-800 text-lg"><%= report.title %></h5>
+                                        <span class="text-xs bg-amber-100 text-amber-700 px-3 py-1 rounded-full">LOST</span>
+                                    </div>
+
+                                    <% if (report.item_image) { %>
+                                        <img
+                                            src="<%= report.item_image %>"
+                                            alt="Lost item: <%= report.title %>"
+                                            loading="lazy"
+                                            onerror="this.style.display='none';"
+                                            class="w-full max-h-56 object-contain bg-gray-50 border rounded-lg p-2 mt-3"
+                                        >
+                                    <% } %>
+
+                                    <div class="mt-3 space-y-1 text-sm text-gray-600">
+                                        <p><strong>Category:</strong> <%= report.category %></p>
+                                        <p><strong>Location lost:</strong> <%= report.location_lost %></p>
+                                        <p><strong>Date lost:</strong> <%= new Date(report.date_lost).toLocaleDateString('en-GB') %></p>
+                                        <p><strong>Reported by:</strong> <%= report.reporter_name %></p>
+                                        <p><strong>Email:</strong> <%= report.reporter_email %></p>
+                                    </div>
+
+                                    <div class="border-t mt-3 pt-3">
+                                        <p class="text-sm font-semibold text-gray-700">Public Description</p>
+                                        <p class="text-sm text-gray-600 mt-1"><%= report.public_description %></p>
+                                    </div>
+
+                                    <div class="bg-gray-50 rounded-lg p-3 mt-3">
+                                        <p class="text-sm font-semibold text-slate-700">Private Details (Admin Only)</p>
+                                        <p class="text-sm text-gray-600 mt-1"><%= report.secret_details %></p>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3 mt-4">
+
+                                        <form action="/admin/update-report-status" method="POST"
+                                              onsubmit="return confirm('Approve this lost-item report?');">
+
+                                            <input type="hidden" name="report_id" value="<%= report.id %>">
+                                            <input type="hidden" name="report_type" value="lost">
+                                            <input type="hidden" name="status" value="Approved">
+
+                                            <button type="submit" class="w-full bg-green-600 text-white py-2.5 rounded-lg font-semibold hover:bg-green-700">
+                                                Approve
+                                            </button>
+                                        </form>
+
+                                        <form action="/admin/update-report-status" method="POST"
+                                              onsubmit="return confirm('Decline this lost-item report?');">
+
+                                            <input type="hidden" name="report_id" value="<%= report.id %>">
+                                            <input type="hidden" name="report_type" value="lost">
+                                            <input type="hidden" name="status" value="Declined">
+
+                                            <button type="submit" class="w-full bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:bg-red-700">
+                                                Decline
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </article>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+                <!-- PENDING FOUND REPORT APPROVALS -->
+                <div>
+
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-bold text-slate-800">Pending Found Reports</h4>
+                        <span class="bg-amber-100 text-amber-700 text-sm font-semibold px-3 py-1 rounded-full">
+                            <%= pendingApprovalItems.length %> Pending
+                        </span>
+                    </div>
+
+                    <% if (pendingApprovalItems.length === 0) { %>
+                        <p class="text-sm text-gray-500 bg-gray-50 rounded-lg p-4">
+                            No found reports are waiting for approval.
+                        </p>
+                    <% } else { %>
+
+                        <div class="space-y-4">
+
+                            <% pendingApprovalItems.forEach(item => { %>
+
+                                <article class="border border-amber-200 rounded-lg p-4">
+
+                                    <div class="flex justify-between items-start gap-2">
+                                        <h5 class="font-bold text-slate-800 text-lg"><%= item.title %></h5>
+                                        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">FOUND</span>
+                                    </div>
+
+                                    <% if (item.item_image) { %>
+                                        <img
+                                            src="<%= item.item_image %>"
+                                            alt="Found item: <%= item.title %>"
+                                            loading="lazy"
+                                            onerror="this.style.display='none';"
+                                            class="w-full max-h-56 object-contain bg-gray-50 border rounded-lg p-2 mt-3"
+                                        >
+                                    <% } %>
+
+                                    <div class="mt-3 space-y-1 text-sm text-gray-600">
+                                        <p><strong>Category:</strong> <%= item.category %></p>
+                                        <p><strong>Location found:</strong> <%= item.location_found %></p>
+                                        <p><strong>Date found:</strong> <%= new Date(item.date_found).toLocaleDateString('en-GB') %></p>
+                                        <p><strong>Found by:</strong> <%= item.finder_name %></p>
+                                        <p><strong>Email:</strong> <%= item.finder_email %></p>
+                                    </div>
+
+                                    <div class="border-t mt-3 pt-3">
+                                        <p class="text-sm font-semibold text-gray-700">Public Description</p>
+                                        <p class="text-sm text-gray-600 mt-1"><%= item.public_description %></p>
+                                    </div>
+
+                                    <div class="bg-gray-50 rounded-lg p-3 mt-3">
+                                        <p class="text-sm font-semibold text-slate-700">Private Details (Admin Only)</p>
+                                        <p class="text-sm text-gray-600 mt-1"><%= item.secret_details %></p>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3 mt-4">
+
+                                        <form action="/admin/update-report-status" method="POST"
+                                              onsubmit="return confirm('Approve this found-item report?');">
+
+                                            <input type="hidden" name="report_id" value="<%= item.id %>">
+                                            <input type="hidden" name="report_type" value="found">
+                                            <input type="hidden" name="status" value="Approved">
+
+                                            <button type="submit" class="w-full bg-green-600 text-white py-2.5 rounded-lg font-semibold hover:bg-green-700">
+                                                Approve
+                                            </button>
+                                        </form>
+
+                                        <form action="/admin/update-report-status" method="POST"
+                                              onsubmit="return confirm('Decline this found-item report?');">
+
+                                            <input type="hidden" name="report_id" value="<%= item.id %>">
+                                            <input type="hidden" name="report_type" value="found">
+                                            <input type="hidden" name="status" value="Declined">
+
+                                            <button type="submit" class="w-full bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:bg-red-700">
+                                                Decline
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </article>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ACTIVE MATCHES - PHYSICAL VERIFICATION -->
+        <section class="bg-white rounded-xl shadow p-6 mb-10">
+
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-slate-800">
+                    Active Matches - Physical Verification
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Review matched reports and complete the return only after physically verifying ownership and handing over the item.
+                </p>
+            </div>
+
+            <% if (!activeMatches || activeMatches.length === 0) { %>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 text-center">
+                    <p class="text-gray-500">
+                        No active matches are currently waiting for physical verification.
+                    </p>
+                </div>
+
+            <% } else { %>
+
+                <div class="space-y-6">
+
+                    <% activeMatches.forEach(match => { %>
+
+                        <article class="border border-blue-200 rounded-xl overflow-hidden">
+
+                            <!-- MATCH HEADER -->
+                            <div class="bg-blue-50 px-5 py-4 flex flex-wrap justify-between items-center gap-2">
+
+                                <div>
+                                    <h4 class="font-bold text-lg text-slate-800">
+                                        Match #<%= match.match_id %>
+                                    </h4>
+
+                                    <p class="text-xs text-gray-500 mt-1">
+                                        Matched on:
+                                        <%= new Date(match.matched_at).toLocaleString('en-GB') %>
+                                    </p>
+                                </div>
+
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-2 rounded-full">
+                                    AWAITING VERIFICATION
+                                </span>
+
+                            </div>
+
+                            <div class="p-5">
+
+                                <!-- ITEM INFORMATION -->
+                                <h5 class="font-bold text-slate-800 mb-3">
+                                    Matched Item Information
+                                </h5>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                                    <!-- LOST REPORT -->
+                                    <div class="bg-red-50 border border-red-100 rounded-lg p-4">
+
+                                        <span class="text-xs font-bold text-red-700">LOST REPORT</span>
+
+                                        <h6 class="font-bold text-slate-800 text-lg mt-2">
+                                            <%= match.lost_title %>
+                                        </h6>
+
+                                        <div class="text-sm text-gray-600 space-y-1 mt-3">
+                                            <p><strong>Category:</strong> <%= match.lost_category %></p>
+                                            <p><strong>Location lost:</strong> <%= match.location_lost %></p>
+                                            <p><strong>Date lost:</strong> <%= new Date(match.date_lost).toLocaleDateString('en-GB') %></p>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- FOUND REPORT -->
+                                    <div class="bg-green-50 border border-green-100 rounded-lg p-4">
+
+                                        <span class="text-xs font-bold text-green-700">FOUND REPORT</span>
+
+                                        <h6 class="font-bold text-slate-800 text-lg mt-2">
+                                            <%= match.found_title %>
+                                        </h6>
+
+                                        <div class="text-sm text-gray-600 space-y-1 mt-3">
+                                            <p><strong>Category:</strong> <%= match.found_category %></p>
+                                            <p><strong>Location found:</strong> <%= match.location_found %></p>
+                                            <p><strong>Date found:</strong> <%= new Date(match.date_found).toLocaleDateString('en-GB') %></p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- USER INFORMATION -->
+                                <h5 class="font-bold text-slate-800 mt-6 mb-3">
+                                    People Involved
+                                </h5>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                                    <div class="border rounded-lg p-4">
+                                        <p class="text-xs font-bold text-red-600 mb-2">
+                                            PERSON WHO LOST THE ITEM
+                                        </p>
+
+                                        <p class="font-semibold text-slate-800">
+                                            <%= match.lost_user_name %>
+                                        </p>
+
+                                        <p class="text-sm text-gray-600 break-all mt-1">
+                                            <%= match.lost_user_email %>
+                                        </p>
+                                    </div>
+
+                                    <div class="border rounded-lg p-4">
+                                        <p class="text-xs font-bold text-green-600 mb-2">
+                                            PERSON WHO FOUND THE ITEM
+                                        </p>
+
+                                        <p class="font-semibold text-slate-800">
+                                            <%= match.finder_name %>
+                                        </p>
+
+                                        <p class="text-sm text-gray-600 break-all mt-1">
+                                            <%= match.finder_email %>
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <!-- PHYSICAL VERIFICATION INSTRUCTIONS -->
+                                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-6">
+
+                                    <p class="font-bold text-amber-800">
+                                        Important: Before completing this match
+                                    </p>
+
+                                    <ul class="list-disc list-inside text-sm text-amber-800 mt-2 space-y-1">
+                                        <li>Meet both individuals at the administrator's office.</li>
+                                        <li>Verify the lost item's ownership using appropriate proof.</li>
+                                        <li>Inspect the found item and confirm it belongs to the claimant.</li>
+                                        <li>Complete the physical handover.</li>
+                                        <li>Record the verification details below.</li>
+                                    </ul>
+
+                                </div>
+
+                                <!-- COMPLETE MATCH FORM -->
+                                <form
+                                    action="/admin/complete-match"
+                                    method="POST"
+                                    class="mt-6 border-t pt-5"
+                                    onsubmit="return confirm('Have you physically verified ownership and completed the item handover? This action will permanently complete the match.');"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="match_id"
+                                        value="<%= match.match_id %>"
+                                    >
+
+                                    <label class="block font-bold text-slate-800 mb-2">
+                                        Physical Verification Notes
+                                    </label>
+
+                                    <p class="text-sm text-gray-500 mb-3">
+                                        Record the verification process, proof checked, handover confirmation, and relevant administrative details.
+                                    </p>
+
+                                    <textarea
+                                        name="verification_notes"
+                                        rows="5"
+                                        maxlength="5000"
+                                        required
+                                        placeholder="Record the ownership proof checked, item verification, and handover confirmation."
+                                        class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                                    ></textarea>
+
+                                    <button
+                                        type="submit"
+                                        class="w-full mt-4 bg-blue-700 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition"
+                                    >
+                                        Confirm Physical Verification & Complete Return
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <!-- PERMANENT RETURN RECORDS HISTORY -->
+        <section class="bg-white rounded-xl shadow p-6 mb-10">
+
+            <div class="mb-6">
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">
+                            Return Records History
+                        </h3>
+                        <p class="text-sm text-gray-500 mt-1">
+                            View the history of items that have been physically verified and successfully returned.
+                        </p>
+                    </div>
+
+                    <span class="bg-purple-100 text-purple-700 text-sm font-semibold px-3 py-1 rounded-full">
+                        <%= returnRecords ? returnRecords.length : 0 %> Records
+                    </span>
+                </div>
+            </div>
+
+            <% if (!returnRecords || returnRecords.length === 0) { %>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 text-center">
+                    <p class="text-gray-500">
+                        No completed item returns have been recorded yet.
+                    </p>
+                </div>
+
+            <% } else { %>
+
+                <div class="space-y-5">
+
+                    <% returnRecords.forEach(record => { %>
+
+                        <article class="border border-purple-200 rounded-xl overflow-hidden">
+
+                            <div class="bg-purple-50 px-5 py-4 flex flex-wrap justify-between items-center gap-2">
+                                <div>
+                                    <h4 class="font-bold text-lg text-slate-800">
+                                        <%= record.item_title %>
+                                    </h4>
+                                    <p class="text-xs text-gray-500 mt-1">
+                                        Return Record #<%= record.id %>
+                                        <span class="mx-1">|</span>
+                                        Match #<%= record.match_id %>
+                                    </p>
+                                </div>
+
+                                <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-2 rounded-full">
+                                    RETURNED
+                                </span>
+                            </div>
+
+                            <div class="p-5">
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                                    <div class="bg-gray-50 rounded-lg p-4">
+                                        <h5 class="font-bold text-slate-800 mb-3">Item Information</h5>
+                                        <div class="text-sm text-gray-600 space-y-2">
+                                            <p><strong>Category:</strong> <%= record.category %></p>
+                                            <p><strong>Location found:</strong> <%= record.location_found || 'Not provided' %></p>
+                                            <p><strong>Lost Report ID:</strong> <%= record.lost_report_id %></p>
+                                            <p><strong>Found Item ID:</strong> <%= record.found_item_id %></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-gray-50 rounded-lg p-4">
+                                        <h5 class="font-bold text-slate-800 mb-3">People Involved</h5>
+                                        <div class="text-sm text-gray-600 space-y-2">
+                                            <p><strong>Person who lost the item:</strong> <%= record.lost_user_name %></p>
+                                            <p><strong>Person who found the item:</strong> <%= record.finder_name %></p>
+                                            <p><strong>Verifying admin:</strong> <%= record.admin_name %></p>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="mt-4">
+                                    <h5 class="font-bold text-slate-800 mb-2">Physical Verification Notes</h5>
+                                    <div class="bg-amber-50 border border-amber-100 rounded-lg p-4">
+                                        <p class="text-sm text-gray-700 whitespace-pre-line"><%= record.verification_notes %></p>
+                                    </div>
+                                </div>
+
+                                <div class="border-t mt-4 pt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-gray-600">
+                                    <p>
+                                        <strong>Returned at:</strong>
+                                        <%= record.returned_at ? new Date(record.returned_at).toLocaleString('en-GB') : 'Not available' %>
+                                    </p>
+                                    <p>
+                                        <strong>Return Record ID:</strong>
+                                        <%= record.id %>
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <!-- LOST AND FOUND REPORTS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- LOST REPORTS -->
+            <section class="bg-white rounded-xl shadow p-6">
+
+                <div class="flex justify-between items-center mb-5">
+                    <h3 class="text-xl font-bold text-slate-800">
+                        Approved Lost Reports - Ready for Matching
+                    </h3>
+
+                    <span class="bg-red-100 text-red-700 text-sm font-semibold px-3 py-1 rounded-full">
+                        <%= lostReports.length %> Pending
+                    </span>
+                </div>
+
+                <% if (lostReports.length === 0) { %>
+
+                    <p class="text-gray-500">
+                        There are no approved unmatched lost-item reports.
+                    </p>
+
+                <% } else { %>
+
+                    <div class="space-y-5">
+
+                        <% lostReports.forEach(report => { %>
+
+                            <article class="border border-red-100 rounded-lg p-4">
+
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="font-bold text-lg text-slate-800">
+                                        <%= report.title %>
+                                    </h4>
+
+                                    <span class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded-full">
+                                        LOST
+                                    </span>
+                                </div>
+
+                                <!-- LOST ITEM IMAGE -->
+                                <% if (report.item_image) { %>
+                                    <div class="mt-4">
+                                        <p class="text-sm font-semibold text-gray-700 mb-2">
+                                            Uploaded Item Picture
+                                        </p>
+
+                                        <img
+                                            src="<%= report.item_image %>"
+                                            alt="Picture of lost item: <%= report.title %>"
+                                            loading="lazy"
+                                            onerror="this.style.display='none';"
+                                            class="w-full max-h-64 object-contain bg-gray-50 border border-gray-200 rounded-lg p-2"
+                                        >
+                                    </div>
+                                <% } else { %>
+                                    <div class="mt-4 bg-gray-50 border border-dashed border-gray-300 rounded-lg p-5 text-center">
+                                        <p class="text-sm text-gray-400">
+                                            No picture uploaded for this item.
+                                        </p>
+                                    </div>
+                                <% } %>
+
+                                <p class="text-sm text-gray-600 mt-3">
+                                    Category: <%= report.category %>
+                                </p>
+
+                                <p class="text-sm text-gray-600">
+                                    Location lost: <%= report.location_lost %>
+                                </p>
+
+                                <p class="text-sm text-gray-600">
+                                    Date lost: <%= new Date(report.date_lost).toLocaleDateString('en-GB') %>
+                                </p>
+
+                                <div class="border-t mt-3 pt-3">
+                                    <p class="text-sm font-semibold text-gray-700">
+                                        Public Description
+                                    </p>
+
+                                    <p class="text-sm text-gray-600 mt-1">
+                                        <%= report.public_description %>
+                                    </p>
+                                </div>
+
+                                <div class="bg-gray-50 rounded-lg p-3 mt-3">
+                                    <p class="text-sm font-semibold text-slate-700">
+                                        Private Details (Admin Only)
+                                    </p>
+
+                                    <p class="text-sm text-gray-600 mt-1">
+                                        <%= report.secret_details %>
+                                    </p>
+                                </div>
+
+                                <div class="mt-3 text-sm text-gray-600">
+                                    <p>
+                                        <strong>Reported by:</strong>
+                                        <%= report.reporter_name %>
+                                    </p>
+
+                                    <p>
+                                        <strong>Email:</strong>
+                                        <%= report.reporter_email %>
+                                    </p>
+                                </div>
+
+                            </article>
+
+                        <% }) %>
+
+                    </div>
+
+                <% } %>
+
+            </section>
+
+            <!-- FOUND REPORTS -->
+            <section class="bg-white rounded-xl shadow p-6">
+
+                <div class="flex justify-between items-center mb-5">
+                    <h3 class="text-xl font-bold text-slate-800">
+                        Approved Found Items - Ready for Matching
+                    </h3>
+
+                    <span class="bg-green-100 text-green-700 text-sm font-semibold px-3 py-1 rounded-full">
+                        <%= pendingItems.length %> Pending
+                    </span>
+                </div>
+
+                <% if (pendingItems.length === 0) { %>
+
+                    <p class="text-gray-500">
+                        There are no approved unmatched found-item reports.
+                    </p>
+
+                <% } else { %>
+
+                    <div class="space-y-5">
+
+                        <% pendingItems.forEach(item => { %>
+
+                            <article class="border border-green-100 rounded-lg p-4">
+
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="font-bold text-lg text-slate-800">
+                                        <%= item.title %>
+                                    </h4>
+
+                                    <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">
+                                        FOUND
+                                    </span>
+                                </div>
+
+                                <!-- FOUND ITEM IMAGE -->
+                                <% if (item.item_image) { %>
+                                    <div class="mt-4">
+                                        <p class="text-sm font-semibold text-gray-700 mb-2">
+                                            Uploaded Item Picture
+                                        </p>
+
+                                        <img
+                                            src="<%= item.item_image %>"
+                                            alt="Picture of found item: <%= item.title %>"
+                                            loading="lazy"
+                                            onerror="this.style.display='none';"
+                                            class="w-full max-h-64 object-contain bg-gray-50 border border-gray-200 rounded-lg p-2"
+                                        >
+                                    </div>
+                                <% } else { %>
+                                    <div class="mt-4 bg-gray-50 border border-dashed border-gray-300 rounded-lg p-5 text-center">
+                                        <p class="text-sm text-gray-400">
+                                            No picture uploaded for this item.
+                                        </p>
+                                    </div>
+                                <% } %>
+
+                                <p class="text-sm text-gray-600 mt-3">
+                                    Category: <%= item.category %>
+                                </p>
+
+                                <p class="text-sm text-gray-600">
+                                    Location found: <%= item.location_found %>
+                                </p>
+
+                                <p class="text-sm text-gray-600">
+                                    Date found: <%= new Date(item.date_found).toLocaleDateString('en-GB') %>
+                                </p>
+
+                                <div class="border-t mt-3 pt-3">
+                                    <p class="text-sm font-semibold text-gray-700">
+                                        Public Description
+                                    </p>
+
+                                    <p class="text-sm text-gray-600 mt-1">
+                                        <%= item.public_description %>
+                                    </p>
+                                </div>
+
+                                <div class="bg-gray-50 rounded-lg p-3 mt-3">
+                                    <p class="text-sm font-semibold text-slate-700">
+                                        Private Details (Admin Only)
+                                    </p>
+
+                                    <p class="text-sm text-gray-600 mt-1">
+                                        <%= item.secret_details %>
+                                    </p>
+                                </div>
+
+                                <div class="mt-3 text-sm text-gray-600">
+                                    <p>
+                                        <strong>Found by:</strong>
+                                        <%= item.finder_name %>
+                                    </p>
+
+                                    <p>
+                                        <strong>Email:</strong>
+                                        <%= item.finder_email %>
+                                    </p>
+                                </div>
+
+                                <!-- MATCH FORM -->
+                                <div class="border-t mt-5 pt-5">
+
+                                    <h5 class="font-bold text-slate-800 mb-2">
+                                        Match with a Lost Report
+                                    </h5>
+
+                                    <p class="text-sm text-gray-500 mb-4">
+                                        Select the matching lost report and customize the notification for each person.
+                                    </p>
+
+                                    <% if (lostReports.length > 0) { %>
+
+                                        <form action="/admin/match" method="POST">
+
+                                            <input
+                                                type="hidden"
+                                                name="found_item_id"
+                                                value="<%= item.id %>"
+                                            >
+
+                                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                                Select Lost Report
+                                            </label>
+
+                                            <select
+                                                name="lost_report_id"
+                                                required
+                                                class="w-full border border-gray-300 rounded-lg p-3 text-sm mb-5 focus:ring-2 focus:ring-slate-500 focus:outline-none"
+                                            >
+                                                <option value="">
+                                                    -- Select Lost Report --
+                                                </option>
+
+                                                <% lostReports.forEach(report => { %>
+                                                    <option value="<%= report.id %>">
+                                                        <%= report.title %> — <%= report.reporter_name %>
+                                                    </option>
+                                                <% }) %>
+
+                                            </select>
+
+                                            <!-- MESSAGE TO LOST ITEM REPORTER -->
+                                            <div class="mb-5">
+
+                                                <label class="block text-sm font-bold text-slate-800 mb-2">
+                                                    1. Notification to the Person Who Lost the Item
+                                                </label>
+
+                                                <p class="text-xs text-gray-500 mb-2">
+                                                    This message will be sent only to the selected lost-item reporter.
+                                                </p>
+
+                                                <textarea
+                                                    name="lost_user_message"
+                                                    rows="5"
+                                                    maxlength="2000"
+                                                    required
+                                                    class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-red-300 focus:outline-none"
+                                                >Dear User,
+
+A possible match has been identified for your lost item report. Please visit the Administrator's Office with valid proof of ownership for further verification.
+
+Thank you,
+ClaimTrace Administration</textarea>
+
+                                            </div>
+
+                                            <!-- MESSAGE TO FINDER -->
+                                            <div class="mb-5">
+
+                                                <label class="block text-sm font-bold text-slate-800 mb-2">
+                                                    2. Notification to the Person Who Found the Item
+                                                </label>
+
+                                                <p class="text-xs text-gray-500 mb-2">
+                                                    This message will be sent only to <%= item.finder_name %>.
+                                                </p>
+
+                                                <textarea
+                                                    name="finder_message"
+                                                    rows="5"
+                                                    maxlength="2000"
+                                                    required
+                                                    class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-300 focus:outline-none"
+                                                >Dear <%= item.finder_name %>,
+
+Your found-item report has been matched with a lost-item report. Please visit the Administrator's Office with the reported item for further verification and the next steps.
+
+Thank you,
+ClaimTrace Administration</textarea>
+
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                onclick="return confirm('Create this match and send both customized notifications? Please check both messages before continuing.');"
+                                                class="w-full bg-slate-900 text-white py-3 rounded-lg font-semibold hover:bg-slate-700 transition"
+                                            >
+                                                Confirm Match & Send Notifications
+                                            </button>
+
+                                        </form>
+
+                                    <% } else { %>
+
+                                        <p class="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg">
+                                            No unmatched lost reports are currently available.
+                                        </p>
+
+                                    <% } %>
+
+                                </div>
+
+                            </article>
+
+                        <% }) %>
+
+                    </div>
+
+                <% } %>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

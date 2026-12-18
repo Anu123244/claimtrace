@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f7fb;
+            color: #18263d;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        .navbar {
+            background: #10243e;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: #13a89e;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-name span {
+            color: #36c5b6;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: #dce5ef;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #42d2c2;
+        }
+
+        .notification-link {
+            position: relative;
+        }
+
+        .notification-count {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: #e7a83e;
+            color: #10243e;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            margin-left: 4px;
+            padding: 0 5px;
+        }
+
+        .logout-btn {
+            background: #13a89e;
+            color: white !important;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .logout-btn:hover {
+            background: #0d8e86;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 38px auto 60px;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            background: linear-gradient(120deg, #10243e, #1d4564);
+            border-radius: 18px;
+            padding: 35px 38px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 35px solid rgba(255,255,255,0.06);
+            border-radius: 50%;
+            right: -55px;
+            top: -90px;
+        }
+
+        .welcome-label {
+            color: #5dd9cb;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .welcome h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome p {
+            color: #d5e1ed;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SUMMARY CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 23px;
+            border: 1px solid #e8edf3;
+            box-shadow: 0 4px 15px rgba(16, 36, 62, 0.04);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .icon-lost {
+            background: #fff0e8;
+        }
+
+        .icon-found {
+            background: #e5f7f3;
+        }
+
+        .icon-notification {
+            background: #fff5db;
+        }
+
+        .stat-card h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            color: #10243e;
+        }
+
+        .stat-card p {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            color: #10243e;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: #7a8798;
+            margin-top: 4px;
+        }
+
+        /* QUICK ACTIONS */
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 38px;
+        }
+
+        .action-card {
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 14px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: 0.25s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 24px rgba(16, 36, 62, 0.09);
+        }
+
+        .action-icon {
+            min-width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .lost-action {
+            background: #fff0e8;
+        }
+
+        .found-action {
+            background: #e5f7f3;
+        }
+
+        .action-content {
+            flex: 1;
+        }
+
+        .action-content h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #10243e;
+        }
+
+        .action-content p {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        .action-arrow {
+            font-size: 23px;
+            color: #13a89e;
+        }
+
+        /* REPORT SECTIONS */
+
+        .report-section {
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(16, 36, 62, 0.03);
+        }
+
+        .report-count {
+            background: #e8f7f5;
+            color: #078b81;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            font-size: 12px;
+            color: #78879a;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        td {
+            padding: 16px 12px;
+            font-size: 13px;
+            color: #43536a;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            color: #10243e;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff4d8;
+            color: #9b6a08;
+        }
+
+        .status-approved {
+            background: #e4f7ec;
+            color: #17834a;
+        }
+
+        .status-claimed {
+            background: #e8efff;
+            color: #3d61a8;
+        }
+
+        .status-returned {
+            background: #e1f6f2;
+            color: #087f72;
+        }
+
+        .status-rejected {
+            background: #ffe9e9;
+            color: #bd4242;
+        }
+
+        /* DECLINED REPORT */
+        .status-declined {
+            background: #ffe9e9;
+            color: #bd4242;
+        }
+
+        /* MATCHED REPORT */
+        .status-matched {
+    background: #e8efff;
+    color: #3d61a8;
+        }
+
+        /* RESOLVED REPORT */
+        .status-resolved {
+            background: #e1f6f2;
+            color: #087f72;
+        }
+
+        
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #8290a1;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-size: 15px;
+            color: #40516a;
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            background: #13a89e;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10243e;
+            color: #aebdce;
+            text-align: center;
+            padding: 22px;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #43cabc;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .container {
+                width: 92%;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .welcome {
+                padding: 27px 22px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+            .report-section {
+                padding: 17px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <a href="/" class="brand">
+            <div class="brand-logo">C</div>
+            <div class="brand-name">Claim<span>Trace</span></div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/items">Browse Items</a>
+
+            <a href="/notifications" class="notification-link">
+                Notifications
+                <% if (unreadCount > 0) { %>
+                    <span class="notification-count"><%= unreadCount %></span>
+                <% } %>
+            </a>
+
+            <a href="/auth/logout" class="logout-btn">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            <div class="welcome-label">My Account</div>
+
+            <h1>Welcome, <%= user.name %>!</h1>
+
+            <p>
+                Welcome to your personal ClaimTrace dashboard.
+                Manage your lost and found reports, follow their progress,
+                and stay updated with important notifications.
+            </p>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div>
+                        <h2><%= lostReports.length %></h2>
+                        <p>My Lost Reports</p>
+                    </div>
+                    <div class="stat-icon icon-lost">🔍</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div>
+                        <h2><%= foundReports.length %></h2>
+                        <p>My Found Reports</p>
+                    </div>
+                    <div class="stat-icon icon-found">📦</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div>
+                        <h2><%= unreadCount %></h2>
+                        <p>Unread Notifications</p>
+                    </div>
+                    <div class="stat-icon icon-notification">🔔</div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>What would you like to do today?</p>
+                </div>
+            </div>
+
+            <div class="actions">
+
+                <a href="/items/report-lost" class="action-card">
+
+                    <div class="action-icon lost-action">🔍</div>
+
+                    <div class="action-content">
+                        <h3>Report a Lost Item</h3>
+                        <p>
+                            Lost something on campus?
+                            Submit a report to help find your belongings.
+                        </p>
+                    </div>
+
+                    <div class="action-arrow">→</div>
+
+                </a>
+
+
+                <a href="/items/report" class="action-card">
+
+                    <div class="action-icon found-action">📦</div>
+
+                    <div class="action-content">
+                        <h3>Report a Found Item</h3>
+                        <p>
+                            Found something on campus?
+                            Report it so its rightful owner can be found.
+                        </p>
+                    </div>
+
+                    <div class="action-arrow">→</div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOST REPORTS -->
+
+        <section class="report-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Lost Reports</h2>
+                    <p>Items you have reported as lost.</p>
+                </div>
+
+                <span class="report-count">
+                    <%= lostReports.length %> Reports
+                </span>
+
+            </div>
+
+
+            <% if (lostReports.length > 0) { %>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Location Lost</th>
+                                <th>Date Lost</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% lostReports.forEach(report => { %>
+
+                                <tr>
+
+                                    <td><%= report.title %></td>
+
+                                    <td><%= report.category %></td>
+
+                                    <td><%= report.location_lost %></td>
+
+                                    <td>
+                                        <%= report.date_lost
+                                            ? new Date(report.date_lost).toLocaleDateString('en-GB')
+                                            : 'Not available' %>
+                                    </td>
+
+                                    <td>
+                                        <span class="status status-<%= String(report.status).toLowerCase() %>">
+                                            <%= report.status %>
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <h3>No Lost Reports Yet</h3>
+                    <p>You haven't submitted any lost-item reports.</p>
+                    <a href="/items/report-lost">Report a Lost Item</a>
+                </div>
+
+            <% } %>
+
+        </section>
+
+
+        <!-- FOUND REPORTS -->
+
+        <section class="report-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Found Reports</h2>
+                    <p>Items you have reported as found.</p>
+                </div>
+
+                <span class="report-count">
+                    <%= foundReports.length %> Reports
+                </span>
+
+            </div>
+
+
+            <% if (foundReports.length > 0) { %>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Location Found</th>
+                                <th>Date Found</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% foundReports.forEach(report => { %>
+
+                                <tr>
+
+                                    <td><%= report.title %></td>
+
+                                    <td><%= report.category %></td>
+
+                                    <td><%= report.location_found %></td>
+
+                                    <td>
+                                        <%= report.date_found
+                                            ? new Date(report.date_found).toLocaleDateString('en-GB')
+                                            : 'Not available' %>
+                                    </td>
+
+                                    <td>
+                                        <span class="status status-<%= String(report.status).toLowerCase() %>">
+                                            <%= report.status %>
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-state">
+                    <div class="empty-icon">📦</div>
+                    <h3>No Found Reports Yet</h3>
+                    <p>You haven't submitted any found-item reports.</p>
+                    <a href="/items/report">Report a Found Item</a>
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © <%= new Date().getFullYear() %> <span>ClaimTrace</span>.
+        University Lost & Found Management System.
+    </footer>
+
+</body>
+</html>
